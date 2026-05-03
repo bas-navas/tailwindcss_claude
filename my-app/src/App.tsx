@@ -3,11 +3,14 @@ function App() {
     <>
       <nav className="flex justify-between items-center px-8 py-4 bg-gray-900">
         <p className="text-white font-bold text-xl">MyPortfolio</p>
-        <div className="flex gap-6">
+        {/* <!-- menu ปกติ — ซ่อนใน mobile --> */}
+        <div className="hidden md:flex gap-6">
           <a className="text-white">Home</a>
           <a className="text-white">Work</a>
           <a className="text-white">Contact</a>
         </div>
+        {/* <!-- hamburger — แสดงใน mobile --> */}
+        <button className="block md:hidden text-white text-2xl cursor-pointer">☰</button>
       </nav>
       <section className="flex items-center gap-4 mt-4 bg-white p-5 mx-auto rounded-2xl shadow-md w-fit">
         {/* Avatar */}
@@ -129,6 +132,137 @@ function App() {
                 Node.js
               </span>
             </div>
+          </div>
+        </section>
+        {/* บทที่ 7: Borders & Shadows */}
+        <div className="my-4">
+          <button className="ring-2 ring-blue-500 ring-offset-2">Click</button>
+          <div className="border border-gray-200 rounded-xl p-4 shadow-lg shadow-blue-500/30">...</div>
+          <hr className="border-t border-gray-200 my-6" />
+          <div className="border-l-4 border-blue-500 pl-4">...</div>
+        </div>
+
+        <div className="bg-white border rounded-2xl shadow-md border-gray-100 p-6">
+          <div className="bg-gray-100 h-40 rounded-xl mb-4"></div>
+          <h3 className="font-bold text-gray-800 mb-1">Project Name</h3>
+          <p className="text-sm text-gray-500">Shot description here</p>
+        </div>
+
+        <div className="grid grid-cols-3 gap-6 my-8">
+          <div className="bg-white rounded-2xl shadow-md border-t-4 border-blue-500 p-6">
+            <div className='bg-gray-100 h-40 flex justify-center items-center mb-4'>
+              <p className="text-lg font-bold text-gray-800">⚛️ React</p>
+            </div>
+            <p className="text-sm text-gray-500">A js library for building UIs</p>
+          </div>
+          <div className="bg-white rounded-2xl shadow-md border-t-4 border-purple-500 p-6">
+            <div className='bg-gray-100 h-40 flex justify-center items-center mb-4'>
+              <p className="text-lg font-bold text-gray-800">🎨 Tailwind</p>
+            </div>
+            <p className="text-sm text-gray-500">A js library for building UIs</p>
+          </div>
+
+          <div className="bg-white rounded-2xl shadow-md border-t-4 border-green-500 p-6">
+            <div className='bg-gray-100 h-40 flex justify-center rounded-xl items-center mb-4'>
+            </div>
+            <p className="text-lg font-bold text-gray-800">🟢 Node.js </p>
+            <p className="text-sm text-gray-500">A js library for building UIs</p>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-3 gap-6 my-8">
+          <div className="bg-white rounded-2xl shadow-md border-t-4 border-blue-500 p-6">
+            <p className="text-3xl mb-3">⚛️</p>
+            <h3 className="text-lg font-bold text-gray-800 mb-2">React</h3>
+            <p className="text-sm text-gray-500 leading-relaxed">A js library for building modern UIs</p>
+          </div>
+          <div className="bg-white rounded-2xl shadow-md border-t-4 border-purple-500 p-6">
+            <p className="text-3xl mb-3">🎨</p>
+            <h3 className="text-lg font-bold text-gray-800 mb-2">Tailwind</h3>
+            <p className="text-sm text-gray-500 leading-relaxed">Utility-first CSS framework</p>
+          </div>
+          <div className="bg-white rounded-2xl shadow-md border-t-4 border-green-500 p-6">
+            <p className="text-3xl mb-3">🟢</p>
+            <h3 className="text-lg font-bold text-gray-800 mb-2">Node.js</h3>
+            <p className="text-sm text-gray-500 leading-relaxed">Backend JavaScript runtime</p>
+          </div>
+          {/* leading-relaxed คำอธิบายอ่านง่ายขึ้น */}
+        </div>
+
+        <div>
+          {/* บทที่ 8: Hover & Transitions */}
+          <button className="bg-blue-500 text-white px-6 py-3 
+          rounded-full hover:bg-blue-600 transition-colors duration-200"
+          >Click Me</button>
+          <br /> <br />
+          <button className="bg-black text-white px-6 py-3 rounded-full 
+          hover:scale-105 transition-transform duration-200">Clicl Me</button>
+        </div>
+
+
+        <div className="grid grid-cols-3 gap-6 my-8">
+          <div className="bg-white rounded-2xl shadow-md border-t-4 border-blue-500 p-6
+          hover:shadow-xl hover:-translate-y-1 transition duration-300 ease-in-out">
+            <p className="text-3xl mb-3">⚛️</p>
+            <h3 className="text-lg font-bold text-gray-800 mb-2">React</h3>
+            <p className="text-sm text-gray-500 leading-relaxed">A js library for building modern UIs</p>
+          </div>
+          <div className="bg-white rounded-2xl shadow-md border-t-4 border-purple-500 p-6
+          hover:shadow-xl hover:-translate-y-1 transition duration-300 ease-in-out">
+            <p className="text-3xl mb-3">🎨</p>
+            <h3 className="text-lg font-bold text-gray-800 mb-2">Tailwind</h3>
+            <p className="text-sm text-gray-500 leading-relaxed">Utility-first CSS framework</p>
+          </div>
+          <div className="bg-white rounded-2xl shadow-md border-t-4 border-green-500 p-6
+          hover:shadow-xl hover:-translate-y-1 transition duration-300 ease-in-out">
+            <p className="text-3xl mb-3">🟢</p>
+            <h3 className="text-lg font-bold text-gray-800 mb-2">Node.js</h3>
+            <p className="text-sm text-gray-500 leading-relaxed">Backend JavaScript runtime</p>
+          </div>
+          {/* leading-relaxed คำอธิบายอ่านง่ายขึ้น */}
+        </div>
+
+
+        {/* ✨ เวอร์ชันสมบูรณ์ */}
+
+        {/* Section 1 — Skill Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 my-8">
+          {[
+            { emoji: '⚛️', name: 'React', desc: 'A JS library for building modern UIs', color: 'border-blue-500' },
+            { emoji: "🎨", name: "Tailwind", desc: "Utility-first CSS framework", color: "border-purple-500" },
+            { emoji: "🟢", name: "Node.js", desc: "Backend JavaScript runtime", color: "border-green-500" }
+          ].map((skill) => (
+            <div key={skill.name} className={`bg-white rounded-2xl shadow-md border-t-4 ${skill.color} p-6
+          hover:shadow-xl hover:-translate-y-1 transition duration-300 ease-in-out`}>
+              <p className="text-3xl mb-3">{skill.emoji}</p>
+              <h3 className="text-lg font-bold text-gray-800 mb-2">{skill.name}</h3>
+              <p className="text-sm text-gray-500 leading-relaxed">{skill.desc}</p>
+            </div>
+          ))}
+        </div>
+        {/* Section 2 — Hero Section */}
+        <section className="h-screen bg-gray-100 flex justify-center items-center px-6 lg:px-0">
+          <div className="flex flex-col text-center gap-3">
+            <p className="text-3xl lg:text-5xl font-bold text-gray-800">👋 Hi, I'm John Doe</p>
+            <p className="text-xl text-gray-500">Frontend Developer</p>
+            <button className="bg-black text-white mt-4 px-6 py-3 w-fit mx-auto rounded-full font-semibold
+            hover:bg-gray-800 cursor-pointer transition duration-200">View My Work</button>
+          </div>
+        </section>
+        {/* Section 3 — About Me */}
+        <section className="max-w-2xl mx-auto text-center lg:text-left px-6 lg:px-0 py-16">
+          <p className="text-sm font-semibold  tracking-widest uppercase text-blue-500 mb-3">about me</p>
+          <h2 className="text-4xl font-bold text-gray-800 mb-6">Who Am I?</h2>
+          <div className="flex flex-col gap-4">
+            <p className="text-gray-500 leading-relaxed">
+              I'm a frontend developer who
+              loves creating clean and
+              modern web experiences.
+            </p>
+            <p className="text-gray-500 leading-relaxed">
+              I focus on writing clean code
+              and building great UI.
+            </p>
           </div>
         </section>
 
