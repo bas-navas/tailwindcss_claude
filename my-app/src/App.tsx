@@ -1,4 +1,30 @@
+import { useState, useEffect } from "react"
+
 function App() {
+  const [isDark, setIsDark] = useState(false)
+
+  // โหลด preference จาก localStorage
+  useEffect(() => {
+    const saved = localStorage.getItem('theme')
+    if (saved === 'dark') {
+      setIsDark(true)
+      document.documentElement.classList.add("dark")
+    }
+  }, [])
+
+  // toggle
+  const toggleDark = () => {
+    setIsDark(!isDark)
+    if (!isDark) {
+      document.documentElement.classList.add('dark')
+      localStorage.setItem('theme', 'dark')
+    } else {
+      document.documentElement.classList.remove('dark')
+      localStorage.setItem('theme', 'light')
+    }
+  }
+
+
   return (
     <>
       <nav className="flex justify-between items-center px-8 py-4 bg-gray-900">
@@ -240,34 +266,50 @@ function App() {
             </div>
           ))}
         </div>
-        {/* Section 2 — Hero Section */}
-        <section className="h-screen bg-gray-100 flex justify-center items-center px-6 lg:px-0">
-          <div className="flex flex-col text-center gap-3">
-            <p className="text-3xl lg:text-5xl font-bold text-gray-800">👋 Hi, I'm John Doe</p>
-            <p className="text-xl text-gray-500">Frontend Developer</p>
-            <button className="bg-black text-white mt-4 px-6 py-3 w-fit mx-auto rounded-full font-semibold
-            hover:bg-gray-800 cursor-pointer transition duration-200">View My Work</button>
-          </div>
-        </section>
-        {/* Section 3 — About Me */}
-        <section className="max-w-2xl mx-auto text-center lg:text-left px-6 lg:px-0 py-16">
-          <p className="text-sm font-semibold  tracking-widest uppercase text-blue-500 mb-3">about me</p>
-          <h2 className="text-4xl font-bold text-gray-800 mb-6">Who Am I?</h2>
-          <div className="flex flex-col gap-4">
-            <p className="text-gray-500 leading-relaxed">
-              I'm a frontend developer who
-              loves creating clean and
-              modern web experiences.
-            </p>
-            <p className="text-gray-500 leading-relaxed">
-              I focus on writing clean code
-              and building great UI.
-            </p>
-          </div>
-        </section>
 
 
       </div>
+
+      {/* Dark mode */}
+      <div className="bg-white dark:bg-gray-900 min-h-screen transition-colors duration-300">
+        {/* Section 2 — Hero Section */}
+        <section className="h-screen bg-gray-100 dark:bg-gray-900 flex justify-center items-center px-6 lg:px-0">
+          <div className="flex flex-col text-center gap-3">
+            <p className="text-3xl lg:text-5xl font-bold text-gray-800 dark:text-white">👋 Hi, I'm John Doe</p>
+            <p className="text-xl text-gray-500 dark:text-gray-400">Frontend Developer</p>
+            <button className="bg-black dark:bg-white text-white dark:text-gray-900 mt-4 px-6 py-3 w-fit mx-auto rounded-full font-semibold
+            hover:bg-gray-800 cursor-pointer transition duration-200">View My Work</button>
+          </div>
+        </section>
+
+        {/* Section 3 — About Me */}
+        <section className="dark:bg-gray-800 transition-colors duration-300">
+          <div className="max-w-2xl mx-auto text-center lg:text-left px-6 lg:px-0 py-16">
+            <p className="text-sm font-semibold tracking-widest uppercase text-blue-500 dark:text-blue-400 mb-3">about me</p>
+            <h2 className="text-4xl font-bold text-gray-800 dark:text-white mb-6">Who Am I?</h2>
+            <div className="flex flex-col gap-4">
+              <p className="text-gray-500 dark:text-gray-400 leading-relaxed">
+                I'm a frontend developer who
+                loves creating clean and
+                modern web experiences.
+              </p>
+              <p className="text-gray-500 dark:text-gray-400 leading-relaxed">
+                I focus on writing clean code
+                and building great UI.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <button onClick={toggleDark}
+          className="fixed top-4 right-4 px-4 py-2 rounded-full
+          bg-gray-200  dark:bg-gray-700
+          text-gray-800  dark:text-white
+          text-sm font-medium transition duration-200">
+          {isDark ? "☀️ Light" : "🌙 Dark"}
+        </button>
+      </div>
+
     </>
   )
 }
